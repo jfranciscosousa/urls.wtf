@@ -22,6 +22,36 @@ then create two local databases:
 Never point `.env.test` at a development or production database. `pnpm test`
 loads `.env.test` explicitly and applies migrations only to that test database.
 
+## Agent / worktree setup
+
+In a fresh git worktree, run one command:
+
+```sh
+mise exec -- pnpm run setup:worktree
+```
+
+The script is idempotent and never prompts. It installs dependencies, creates
+`.env` and `.env.test` if missing, finds or starts PostgreSQL, creates both
+databases, runs migrations, and prints the resulting `DATABASE_URL` values.
+
+- New env files get worktree-specific database names (`urls_wtf_<id>`,
+  `urls_wtf_test_<id>`). Parallel worktrees on one server do not collide.
+- The script first tries the server in `.env` (default `localhost:5432`, user
+  `postgres`, password `postgres`). Another process can already use port 5432
+  with a different password. Never run bare `createdb` or `psql` against it: it
+  can prompt for a password in a loop. Use `PGPASSWORD`, `-w`, and `</dev/null`.
+- If that server is not reachable, the script starts a private PostgreSQL
+  (trust auth, `127.0.0.1`, port 54000-54999 chosen per worktree) with data in
+  `~/.local/state/urls-wtf/<id>`, and rewrites `DATABASE_URL` in `.env` and
+  `.env.test`.
+
+Teardown (stops the private PostgreSQL and deletes its data; it does not touch
+a shared server or the env files):
+
+```sh
+mise exec -- pnpm run teardown:worktree
+```
+
 ## Learning more about Effect
 
 This repository uses the Effect TypeScript library.

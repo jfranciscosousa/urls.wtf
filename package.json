@@ -4,6 +4,8 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
+    "setup:worktree": "bash scripts/setup-worktree.sh",
+    "teardown:worktree": "bash scripts/setup-worktree.sh --teardown",
     "clean": "rm -rf .svelte-kit .vercel node_modules",
     "dev": "vite dev",
     "build": "vite build",

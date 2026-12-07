@@ -69,7 +69,7 @@ test("hides database failures from the form response", async () => {
       timeout: 15000,
     },
   );
-  expect(stderr).toContain("DatabaseError");
+  expect(stderr).toContain("ECONNREFUSED");
   expect(stdout.trim()).toBe(JSON.stringify({ error: "unknown_error" }));
 });
 

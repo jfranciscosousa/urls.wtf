@@ -1,50 +1,47 @@
+import { ERRORS } from "#lib/getErrorMessage.js";
 import { eq } from "drizzle-orm";
-import { Effect, Schema, SchemaGetter } from "effect";
 import { db } from "./db";
 import { hashedUrls } from "./schema";
 import secureRandomString from "./secureRandomString";
 import validateUrl from "./validateUrl";
 
-export class InvalidUrl extends Schema.TaggedError<InvalidUrl>()("InvalidUrl", {}) {}
+async function getHash(url: string): Promise<string | undefined> {
+  const [hashedUrl] = await db
+    .select({ hash: hashedUrls.hash })
+    .from(hashedUrls)
+    .where(eq(hashedUrls.url, url))
+    .limit(1);
 
-export class DatabaseError extends Schema.TaggedError<DatabaseError>()("DatabaseError", {
-  cause: Schema.Defect(),
-}) {}
+  return hashedUrl?.hash;
+}
 
-const Url = Schema.String.pipe(
-  Schema.decodeTo(Schema.String.check(Schema.makeFilter(validateUrl)), {
-    decode: SchemaGetter.transform((url) =>
-      /^https{0,1}:\/\//.test(url) ? url : `https://${url}`,
-    ),
-    encode: SchemaGetter.transform((url) => url),
-  }),
-);
-const decodeUrl = Schema.decodeUnknownEffect(Url);
+export async function createUrl(rawUrl: unknown): Promise<string> {
+  if (typeof rawUrl !== "string") throw new Error(ERRORS.INVALID_URL);
 
-export const createUrl = Effect.fn("createUrl")(function* (rawUrl: unknown) {
-  const url = yield* decodeUrl(rawUrl).pipe(Effect.mapError(() => new InvalidUrl()));
+  const url = /^https{0,1}:\/\//.test(rawUrl) ? rawUrl : `https://${rawUrl}`;
 
-  const [existingUrl] = yield* Effect.tryPromise({
-    try: () =>
-      db.select({ hash: hashedUrls.hash }).from(hashedUrls).where(eq(hashedUrls.url, url)).limit(1),
-    catch: (cause) => new DatabaseError({ cause }),
-  });
+  if (!validateUrl(url)) throw new Error(ERRORS.INVALID_URL);
 
-  if (existingUrl) return existingUrl.hash;
+  const existentHash = await getHash(url);
+
+  if (existentHash) return existentHash;
 
   const hash = secureRandomString(8);
-  const [createdUrl] = yield* Effect.tryPromise({
-    try: () => db.insert(hashedUrls).values({ hash, url }).returning({ hash: hashedUrls.hash }),
-    catch: (cause) => new DatabaseError({ cause }),
-  });
+
+  const [createdUrl] = await db
+    .insert(hashedUrls)
+    .values({ hash, url })
+    .returning({ hash: hashedUrls.hash });
 
   return createdUrl!.hash;
-});
+}
 
-export default function getUrl(hash: string) {
-  return Effect.tryPromise({
-    try: () =>
-      db.select({ url: hashedUrls.url }).from(hashedUrls).where(eq(hashedUrls.hash, hash)).limit(1),
-    catch: (cause) => new DatabaseError({ cause }),
-  }).pipe(Effect.map(([hashedUrl]) => hashedUrl?.url));
+export default async function getUrl(hash: string): Promise<string | undefined> {
+  const [hashedUrl] = await db
+    .select({ url: hashedUrls.url })
+    .from(hashedUrls)
+    .where(eq(hashedUrls.hash, hash))
+    .limit(1);
+
+  return hashedUrl?.url;
 }

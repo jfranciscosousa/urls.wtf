@@ -1,10 +1,9 @@
 import getUrl from "#lib/server/urlService.js";
 import { error } from "@sveltejs/kit";
-import { Effect } from "effect";
 import type { PageServerLoad } from "./$types";
 
 export const load: PageServerLoad = async ({ params, setHeaders }) => {
-  const url = await Effect.runPromise(getUrl(params.hashedUrl));
+  const url = await getUrl(params.hashedUrl);
 
   if (!url) {
     // Short TTL so a hash created right after a miss isn't stuck on a cached 404.

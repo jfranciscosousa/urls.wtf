@@ -181,9 +181,6 @@ importers:
       drizzle-orm:
         specifier: 1.0.0-rc.5
         version: 1.0.0-rc.5(effect@4.1.4)(postgres@4.1.1)
-      effect:
-        specifier: ^4.1.4
-        version: 4.1.4
       postgres:
         specifier: ^4.1.1
         version: 4.1.1
@@ -1591,7 +1588,8 @@ snapshots:
       effect: 4.1.4
       postgres: 4.1.1
 
-  effect@4.1.4: {}
+  effect@4.1.4:
+    optional: true
 
   electron-to-chromium@1.5.439: {}
 

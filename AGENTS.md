@@ -52,12 +52,4 @@ a shared server or the env files):
 mise exec -- pnpm run teardown:worktree
 ```
 
-## Learning more about Effect
-
-This repository uses the Effect TypeScript library.
-
-Before writing any Effect code, read `node_modules/effect/AGENTS.md` completely.
-Follow its links when required. For APIs and concepts not covered by the guide,
-search the installed source in `node_modules/effect/src`.
-
 [Runtime and dependency maintenance](docs/maintenance.md)

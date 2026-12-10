@@ -19,7 +19,7 @@ jobs:
           version: ${{ steps.versions.outputs.pnpm }}
           run_install: false
 
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: ${{ steps.versions.outputs.nodejs }}
 
@@ -52,7 +52,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:18.7-alpine
+        image: postgres:19.0-alpine
         env:
           POSTGRES_DB: urls_wtf
           POSTGRES_PASSWORD: postgres
@@ -76,7 +76,7 @@ jobs:
           version: ${{ steps.versions.outputs.pnpm }}
           run_install: false
 
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: ${{ steps.versions.outputs.nodejs }}
 

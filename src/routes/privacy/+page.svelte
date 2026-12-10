@@ -26,21 +26,25 @@
         class="underline"
         href="https://www.cloudflare.com/"
         target="_blank"
-        rel="noopener noreferrer">Cloudflare</a
+        rel="noopener noreferrer"
       >
+        Cloudflare
+      </a>
     </li>
     <li>
-      <a class="underline" href="https://vercel.com" target="_blank" rel="noopener noreferrer"
-        >Vercel</a
-      >
+      <a class="underline" href="https://vercel.com" target="_blank" rel="noopener noreferrer">
+        Vercel
+      </a>
     </li>
     <li>
       <a
         class="underline"
         href="https://www.prisma.io/postgres"
         target="_blank"
-        rel="noopener noreferrer">Prisma/Postgres</a
+        rel="noopener noreferrer"
       >
+        Prisma/Postgres
+      </a>
     </li>
   </ul>
   <p>These services may collect:</p>
@@ -70,9 +74,9 @@
     <li>Will remove any link if it's reported as harmful, malicious, or illegal.</li>
   </ul>
   <p>
-    To report a link, please email: <a class="underline" href="mailto:urlswtf@gmail.com"
-      >urlswtf@gmail.com</a
-    >
+    To report a link, please email: <a class="underline" href="mailto:urlswtf@gmail.com">
+      urlswtf@gmail.com
+    </a>
   </p>
 
   <h2 class="text-2xl font-semibold mt-8">5. GDPR & Your Rights (EU/EEA)</h2>
@@ -90,8 +94,10 @@
   <p>
     If you have concerns or questions, please contact us at: <a
       class="underline"
-      href="mailto:urlswtf@gmail.com">urlswtf@gmail.com</a
+      href="mailto:urlswtf@gmail.com"
     >
+      urlswtf@gmail.com
+    </a>
   </p>
 
   <h2 class="text-2xl font-semibold mt-8">6. TL;DR</h2>

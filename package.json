@@ -18,7 +18,7 @@
     "ci": "npm run lint && npm run ts-check && npm run build && npm run test",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "svelte-kit sync && drizzle-kit migrate",
-    "db:migrate:test": "svelte-kit sync && node --env-file=.env.test ./node_modules/drizzle-kit/bin.cjs migrate",
+    "db:migrate:test": "svelte-kit sync && node --env-file=.env.test ./node_modules/drizzle-kit/bin.js migrate",
     "test": "pnpm run db:migrate:test && node --env-file=.env.test ./node_modules/@playwright/test/cli.js test",
     "test:ui": "pnpm run db:migrate:test && node --env-file=.env.test ./node_modules/@playwright/test/cli.js test --ui",
     "test:e2e": "playwright test",

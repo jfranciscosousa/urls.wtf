@@ -7,3 +7,5 @@ allowBuilds:
 permissions:
   drizzle-kit:
     skills: true
+overrides:
+  tar: 8.1.9

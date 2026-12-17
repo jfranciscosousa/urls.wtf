@@ -8,14 +8,14 @@
 
 ## Dependency holds
 
-- Keep TypeScript at 6.0.3. TypeScript 7.0.2 fails the type check: SvelteKit 3.5.2 requires at least 7.1 for TypeScript 7, and `svelte-check` 4.7.9 supports only 5 and 6. Retry when both tools support the same stable TypeScript 7 release (checked 2026-12-10).
-- Keep `drizzle-kit` and `drizzle-orm` on the same release candidate until stable 1.x releases are available. The latest matched release is `1.0.0-rc.6` (checked 2026-12-10). It requires snapshot format 10. Run `drizzle-kit up` when a future release requires a new snapshot format, then run `pnpm run db:generate` and check that it produces no SQL migration.
+- Keep TypeScript at 6.0.3. TypeScript 7.0.2 fails the type check: SvelteKit 3.5.3 and `svelte-check` 4.8.1 now support TypeScript `^7.1`. TypeScript 7.1.2 was published on 2026-12-17 and the 24-hour release-age policy blocks it. Retry after 2026-12-18 (checked 2026-12-17).
+- Keep `drizzle-kit` and `drizzle-orm` on the same release candidate until stable 1.x releases are available. The latest matched release is `1.0.0-rc.6` (checked 2026-12-17; the npm `latest` tag is 0.x and no stable 1.x exists). It requires snapshot format 10. Run `drizzle-kit up` when a future release requires a new snapshot format, then run `pnpm run db:generate` and check that it produces no SQL migration.
 - Keep the 24-hour pnpm release-age policy.
 
 ## Dependency audit
 
-- The full pnpm audit reports [22 advisories for `tar`](https://github.com/advisories?query=ecosystem%3Anpm+affects%3Atar) (21 high, 1 moderate). The Vercel build tool pulls in `tar` 7.5.24 through `@vercel/nft` 1.11.22 and `@mapbox/node-pre-gyp` 2.0.3. `node-pre-gyp` requires `tar` 7. The remaining fixes require `tar` 8.0.2 or later. Do not force an incompatible major version. Retry when the adapter removes this path or `node-pre-gyp` supports a patched version (checked 2026-12-10). The production audit reports no findings.
-- Open `tar` advisories: GHSA-25mm-r35j-6hgm, GHSA-mhqm-9wj8-w7r4, GHSA-jmj2-9c5q-vw73, GHSA-hqgx-p3r3-2cfg, GHSA-gvrf-jx37-rjv5, GHSA-6wwr-g865-f46r, GHSA-4pf9-5fpx-xmr6, GHSA-3wwj-8j6r-q339, GHSA-98v3-7xjr-fg83, GHSA-wpwg-r92p-fjjh, GHSA-rgjp-p5j7-w36x, GHSA-qv2w-fc3h-pm27, GHSA-p96f-8xj2-g85p, GHSA-mpg7-vg3p-wc3m, GHSA-ffhw-4r4q-5cwv, GHSA-7c32-79xj-j3jp, GHSA-72fp-85cc-g945, GHSA-xm6h-2993-3ch9, GHSA-9hmx-4f52-v64x, GHSA-9239-v992-p74f, GHSA-5qxq-cgm8-6j7r, and GHSA-343g-5v7x-x325.
+- `pnpm-workspace.yaml` overrides `tar` to 8.1.9. The Vercel build tool pulls in `tar` through `@vercel/nft` and `@mapbox/node-pre-gyp` 2.0.3, which declares `tar@^7.4.0`. `tar` 7 has 22 advisories fixed only in 8. The override is outside the declared range. It is verified by a green production build and CJS `require('tar')`, and the path is build-time only (the production audit was always clean). Remove the override when `node-pre-gyp` supports `tar` 8 (checked 2026-12-17). If a Vercel build fails in `node-pre-gyp`, remove the override first.
+- `vercel.json` disables deployments for the current maintenance branch only. Replace the branch name for each new maintenance branch. Verify that Vercel production builds run `build-prod` (migrations) before you publish a maintenance branch.
 
 ## Local checks without environment file changes
 

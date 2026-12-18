@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "git": {
     "deploymentEnabled": {
-      "fs/update-maintenance-dec-2026": false
+      "fs/update-maintenance-2026-12-18": false
     }
   }
 }

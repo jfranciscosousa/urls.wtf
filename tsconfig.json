@@ -4,5 +4,12 @@
     "sourceMap": true,
     "strict": true
   },
-  "include": ["src"]
+  "include": ["src"],
+  "contentMappers": [
+    {
+      "package": "@sveltejs/ts-content-mapper",
+      "include": ["src/**/*"],
+      "extensions": [".svelte"]
+    }
+  ]
 }
